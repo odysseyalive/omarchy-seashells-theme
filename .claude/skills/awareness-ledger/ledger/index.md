@@ -1,6 +1,6 @@
 # Awareness Ledger Index
 
-*Auto-generated. Last updated: 2026-04-16*
+*Auto-generated. Last updated: 2026-08-19*
 
 ## By Tag
 
@@ -19,6 +19,10 @@
 ### setup
 - INC-2025-10-24-duplicate-bg-downloads — Duplicate background downloads (resolved)
 - INC-2025-12-24-light-mode-setup — light.mode downloaded for wrong theme (resolved)
+- INC-2026-08-19-raw-cdn-stale-backgrounds — raw CDN served stale backgrounds; pin to commit SHA (resolved)
+
+### cdn
+- INC-2026-08-19-raw-cdn-stale-backgrounds — raw.githubusercontent `main` alias stale window (resolved)
 
 ### compatibility
 - DEC-2025-10-25-standardized-settings — Minimal color-only overrides for Omarchy (accepted)
@@ -54,10 +58,12 @@
 - INC-2025-10-24-menu-transparency — Walker menu transparency fix [walker.css]
 - INC-2025-10-24-duplicate-bg-downloads — Setup script duplicate downloads [setup]
 - INC-2025-12-24-light-mode-setup — light.mode marker file downloaded for both themes [setup]
+- INC-2026-08-19-raw-cdn-stale-backgrounds — raw.githubusercontent stale window served old backgrounds; installer now pins to commit SHA [setup, cdn]
 
 ## Relationship Map
 
 - INC-2025-12-24-lazyvim-tab-bar -> related to PAT-2026-02-26-clarity-iteration
+- INC-2026-08-19-raw-cdn-stale-backgrounds -> related to INC-2025-10-24-duplicate-bg-downloads
 - INC-2025-11-08-kitty-tab-foreground -> related to PAT-2026-02-26-clarity-iteration
 - INC-2026-04-16-light-kitty-tab-placement -> related to INC-2025-11-08-kitty-tab-foreground, PAT-2026-02-26-clarity-iteration
 - INC-2025-10-24-menu-transparency -> related to DEC-2025-10-25-standardized-settings
