@@ -12,9 +12,22 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # Configuration
-REPO_URL="https://raw.githubusercontent.com/odysseyalive/omarchy-seashells-theme/main"
+REPO="odysseyalive/omarchy-seashells-theme"
 TARGET_DIR="${HOME}/.config/omarchy/themes"
 THEMES=("seashells" "seashells-light")
+
+# Pin every download to an exact commit rather than the `main` branch alias.
+# raw.githubusercontent.com caches the `main` alias at its CDN edge and can
+# serve STALE bytes for a while after a push, so installing right after an
+# update can fetch the previous version of a file (this is what made updated
+# backgrounds not change). A commit SHA is immutable, so SHA-pinned URLs are
+# always fresh. Note: a `?cache_bust=` query does NOT help — raw ignores the
+# query string when computing its cache key.
+REF=$(curl -fsSL "https://api.github.com/repos/${REPO}/commits/main" 2>/dev/null \
+        | grep -m1 '"sha"' | sed -E 's/.*"sha": *"([0-9a-f]+)".*/\1/')
+REF="${REF:-main}"  # fall back to the branch alias if the API is unreachable
+REPO_URL="https://raw.githubusercontent.com/${REPO}/${REF}"
+echo -e "${GREEN}Installing from ref: ${REF}${NC}"
 
 # Theme files to download
 THEME_FILES=(
@@ -45,8 +58,7 @@ download_file() {
     local theme=$1
     local file=$2
     local subdir=$3
-    # Add timestamp to bust GitHub's CDN cache
-    local url="${REPO_URL}/omarchy/themes/${theme}/${subdir}${file}?cache_bust=$(date +%s)"
+    local url="${REPO_URL}/omarchy/themes/${theme}/${subdir}${file}"
     local target="${TARGET_DIR}/${theme}/${subdir}${file}"
 
     # Create subdirectory if needed
@@ -75,8 +87,9 @@ download_backgrounds() {
     fi
     mkdir -p "$backgrounds_dir"
 
-    # Use GitHub API to list files in the backgrounds directory
-    local api_url="https://api.github.com/repos/odysseyalive/omarchy-seashells-theme/contents/omarchy/themes/${theme}/backgrounds"
+    # Use GitHub API to list files in the backgrounds directory, pinned to the
+    # same commit as the file downloads so the listing and the bytes agree.
+    local api_url="https://api.github.com/repos/${REPO}/contents/omarchy/themes/${theme}/backgrounds?ref=${REF}"
 
     # Fetch the list of files from GitHub API
     local bg_files=$(curl -fsSL "$api_url" 2>/dev/null | grep -o '"name": *"[^"]*\.\(jpg\|jpeg\|png\|gif\|webp\)"' | sed 's/"name": *"\([^"]*\)"/\1/g')
