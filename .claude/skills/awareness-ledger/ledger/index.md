@@ -1,11 +1,15 @@
 # Awareness Ledger Index
 
-*Auto-generated. Last updated: 2026-08-19*
+*Auto-generated. Last updated: 2026-09-01*
 
 ## By Tag
 
 ### neovim.lua
 - INC-2025-12-24-lazyvim-tab-bar — LazyVim tab bar transparency fix (resolved)
+- INC-2026-09-01-seashells-nvim-palette-drift — kitty-themes.nvim dark SeaShells drifted from canonical reference.md (resolved)
+
+### kitty-themes.nvim
+- INC-2026-09-01-seashells-nvim-palette-drift — nvim colorscheme plugin was the stale side; fixed in embedded.lua + SeaShells.vim (resolved)
 
 ### kitty.conf
 - INC-2025-11-08-kitty-tab-foreground — Kitty inactive tab unreadable (resolved)
@@ -29,6 +33,7 @@
 
 ### color-palette
 - PAT-2026-02-26-shared-accent-color — #50a3b5 shared across both themes (active)
+- INC-2026-09-01-seashells-nvim-palette-drift — dark color0/color4/selection_fg drift vs canonical (resolved)
 
 ### color-placement
 - INC-2026-04-16-light-kitty-tab-placement — Off-palette tab/border values in seashells-light (resolved)
@@ -52,6 +57,7 @@
 - DEC-2025-10-25-standardized-settings — Minimal color-only overrides for Omarchy compatibility [compatibility, both-themes]
 
 ### Resolved
+- INC-2026-09-01-seashells-nvim-palette-drift — kitty-themes.nvim dark SeaShells drifted from canonical reference.md (color0/color4/selection_fg); reference.md is source of truth [neovim.lua, kitty-themes.nvim, color-palette]
 - INC-2026-04-16-light-kitty-tab-placement — Off-palette tab/border drift in seashells-light/kitty.conf [kitty.conf, seashells-light]
 - INC-2025-12-24-lazyvim-tab-bar — LazyVim tab bar transparency fix [neovim.lua]
 - INC-2025-11-08-kitty-tab-foreground — Kitty inactive tab foreground unreadable [kitty.conf]
@@ -69,12 +75,13 @@
 - INC-2025-10-24-menu-transparency -> related to DEC-2025-10-25-standardized-settings
 - INC-2025-12-24-light-mode-setup -> related to DEC-2025-10-25-standardized-settings
 - PAT-2026-02-26-shared-accent-color -> related to DEC-2025-10-25-standardized-settings
+- INC-2026-09-01-seashells-nvim-palette-drift -> related to INC-2026-04-16-light-kitty-tab-placement, PAT-2026-02-26-shared-accent-color, DEC-2025-10-25-standardized-settings
 
 ## Statistics
 
 | Type | Total | Active | Resolved | Deprecated |
 |------|-------|--------|----------|------------|
-| Incidents | 6 | 0 | 6 | 0 |
+| Incidents | 7 | 0 | 7 | 0 |
 | Decisions | 1 | 1 | 0 | 0 |
 | Patterns | 2 | 2 | 0 | 0 |
 | Flows | 0 | 0 | 0 | 0 |
