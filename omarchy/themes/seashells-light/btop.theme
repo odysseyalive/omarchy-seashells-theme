@@ -79,3 +79,14 @@ theme[download_end]="#d05023"
 theme[upload_start]="#027b9b"
 theme[upload_mid]="#d88821"
 theme[upload_end]="#d05023"
+
+# Text drawn over graphs (uptime, network scale)
+theme[graph_text]="#2d4a5c"
+
+# Background of the percentage meters
+theme[meter_bg]="#c8dde8"
+
+# Process box gradient for threads, mem and cpu usage
+theme[process_start]="#027b9b"
+theme[process_mid]="#d88821"
+theme[process_end]="#d05023"

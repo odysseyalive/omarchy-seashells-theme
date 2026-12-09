@@ -87,11 +87,47 @@
 
 | Role | Hex | Significance |
 |------|-----|-------------|
-| Accent/Cyan | `#50a3b5` | SeaShells identity color — DO NOT diverge |
+| Cyan + border gradient head | `#50a3b5` | SeaShells identity color — DO NOT diverge. (Dark `accent` too; light `accent` is `#2d6870` for contrast, decided 2026-12-08) |
 | Green | `#027b9b` | Success/info — same in both |
 | Blue | `#2d6870` | Active elements — same in both |
 
 **Light-specific colors:** Light theme uses the same warm coral/amber tones as dark (`#d05023`, `#d88821`) for visual consistency with the nvim colorscheme.
+
+---
+
+## Omarchy 4.x Semantic Keys (colors.toml)
+
+Omarchy 4 (Quattro; 4.6.0 verified 2026-12-08) generates every app from named keys.
+`color0`–`color15` are still shipped, but only as a fallback for 3.x; the
+template engine reads the semantic keys first.
+
+| Key | Dark | Light | Note |
+|-----|------|-------|------|
+| `mode` | `dark` | `light` | Replaces `light.mode` (kept as legacy marker) |
+| `accent` | `#50a3b5` | `#2d6870` | Light uses SeaShells blue: `#50a3b5` is 2.0:1 on sand (user decision 2026-12-08) |
+| `cursor` | `#fba02f` | `#d05023` | |
+| `selection` | `#1e4862` | `#c8dde8` | = selection_background |
+| `muted` | `#424b52` | `#4a5a65` | = color8 |
+| `background` | `#08131a` | `#e0d6c8` | |
+| `dark_background` | `#050d12` | `#d4c8b7` | derived |
+| `darker_background` | `#03080b` | `#c8bba8` | derived |
+| `lighter_background` | `#0f2838` | `#ebe3d8` | dark = color0 navy |
+| `foreground` | `#deb88d` | `#0f2838` | |
+| `dark_foreground` | `#86abb3` | `#4a5a65` | |
+| `light_foreground` | `#fdd29e` | `#2d4a5c` | |
+| `bright_foreground` | `#fee3cd` | `#08131a` | = color15 |
+| `red` / `bright_red` | `#d05023` / `#d38677` | `#d05023` / `#d38677` | |
+| `yellow` / `bright_yellow` | `#fba02f` / `#fdd29e` | `#a8650f` / `#c57a1a` | light `yellow` darkened from `#d88821` for 3:1; color3 keeps `#d88821` |
+| `orange` | `#e5782a` | `#c0561c` | new in 4.x |
+| `green` / `bright_green` | `#027b9b` / `#618c98` | `#027b9b` / `#618c98` | |
+| `cyan` / `bright_cyan` | `#50a3b5` / `#86abb3` | `#50a3b5` / `#3a6a75` | |
+| `blue` / `bright_blue` | `#306f78` / `#1abcdd` | `#2d6870` / `#0e8fb5` | dark `blue` nudged from `#2d6870` (2.97:1) for 3:1; color4 keeps `#2d6870` |
+| `magenta` / `bright_magenta` | `#68d3f0` / `#bbe3ee` | `#0f7b8a` / `#2d6870` | |
+| `brown` | `#a57c52` | `#7a5230` | new in 4.x |
+| `hyprland_active_border` | `rgba(50a3b5ee) rgba(1abcddee) 45deg` | `rgba(50a3b5ee) rgba(0e8fb5ee) 45deg` | Replaces hyprland.conf; also drives shell lock/popup/notification borders |
+| `hyprland_inactive_border` | `rgba(0f2838aa)` | `rgba(b8a796aa)` | |
+
+Gate: `omarchy agent look theme <dir>` must print `problems: none` for both variants.
 
 ---
 
@@ -102,75 +138,63 @@ Both `omarchy/themes/seashells/` and `omarchy/themes/seashells-light/` contain:
 | File | Format | Scope | Type |
 |------|--------|-------|------|
 | `btop.theme` | INI | System monitor colors | Override |
-| `colors.toml` | TOML | 18-value palette for template system | Template source |
-| `hyprland.conf` | Conf | Window borders, gaps | Override |
-| `hyprlock.conf` | Conf | Lock screen colors | Override |
-| `icons.theme` | INI | Icon theme pointer | Non-templatable |
+| `colors.toml` | TOML | Semantic palette for the template system | Template source |
 | `kitty.conf` | Conf | Terminal colors + tabs | Override |
-| `neovim.lua` | Lua | Editor colorscheme | Non-templatable |
+| `neovim.lua` | Lua | Editor colorscheme | Override (names kitty-themes.nvim) |
 | `preview.png` | PNG | Theme preview image | Image |
-| `vscode.json` | JSON | Editor color overrides | Non-templatable |
+| `vscode.json` | JSON | Names the VS Code extension | Non-templatable |
+| `backgrounds/` | JPG | 3 wallpapers, `N-slug.jpg` | Images |
 
-Light theme additionally has: `light.mode` (marker file — downloaded only for seashells-light)
+Light theme additionally has: `light.mode` (legacy marker; `mode = "light"` in colors.toml is what 4.x reads first)
+
+Removed 2026-12-08 (Omarchy 4 no longer reads them; `setup` deletes them from installs via `OBSOLETE_FILES`):
+`hyprland.conf` (→ `hyprland_active_border` key), `hyprlock.conf` (hyprlock removed; shell `[lock]` follows the border gradient),
+`icons.theme` (icon sets chosen with `omarchy icons set`), `chromium.theme` (identical to generated), plus stale
+`alacritty.toml`, `ghostty.conf`, `mako.ini`, `swayosd.css`, `walker.css`, `waybar.css` from older installs.
 
 ### Auto-generated from `colors.toml` templates (not shipped in repo)
 
-| File | Scope |
-|------|-------|
-| `alacritty.toml` | Terminal colors (search, vi_mode, footer_bar) |
-| `chromium.theme` | Browser theme |
-| `ghostty.conf` | Terminal colors (full palette from `colors.toml`) |
-| `keyboard.rgb` | Keyboard RGB lighting |
-| `mako.ini` | Notification colors |
-| `obsidian.css` | Obsidian note-taking app |
-| `hyprland-preview-share-picker.css` | Hyprland share picker |
-| `swayosd.css` | OSD overlay colors |
-| `walker.css` | App launcher colors |
-| `waybar.css` | Status bar colors |
+`alacritty.toml`, `chromium.theme`, `claude.json`, `fcitx5-theme.conf`, `foot.ini`, `ghostty.conf`, `gum_env.lua`,
+`helix.toml`, `herdr-app.json`, `hermes.yaml`, `hyprland-preview-share-picker.css`, `hyprland.lua`, `keyboard.rgb`,
+`obsidian.css`, `pi.json`, `qtengine.colors`, `shell.toml` (bar, launcher, menus, notifications, lock, polkit, OSD),
+`t3code.css`, `t3code.json`, `vscode-theme.json`.
+
+Optional partial overrides: a theme may ship `shell.<section>.toml` (e.g. `shell.lock.toml`) to replace one
+section of the generated `shell.toml`. SeaShells ships none (DEC-2025-10-25: minimal overrides).
+
+**Git-installed caveat:** `omarchy theme install <repo>` strips `*.lua`, `kitty.conf`, terminal configs and
+`vscode.json` from cloned themes. SeaShells installs through `setup` (no `.git`), so its overrides are kept.
 
 ---
 
 ## Omarchy Template System
 
-Omarchy auto-generates app configs from templates using `colors.toml` values.
+- **Template location:** `/usr/share/omarchy/default/themed/*.tpl` (`~/.local/share/omarchy` on 3.x)
+- **Renderer:** `/usr/bin/omarchy-theme-set-templates`; key fallbacks in `/usr/bin/omarchy-theme-color`
+- **Placeholders:** `{{ key }}`, `{{ key_strip }}`, `{{ key_rgb }}`, `{{ mix a b N% }}`, `{{ hypr_gradient key fallback }}`, `{{ shell_gradient key fallback }}`
 
-- **Template location:** `~/.local/share/omarchy/default/themed/*.tpl`
-- **Palette source:** `colors.toml` — 18 base keys (accent, cursor, foreground, background, selection_foreground, selection_background, color0–color15)
-- **Placeholder variants:**
-  - `{{ key }}` — hex value as-is (e.g., `#50a3b5`)
-  - `{{ key_strip }}` — hex without `#` prefix (e.g., `50a3b5`)
-  - `{{ key_rgb }}` — decimal RGB tuple (e.g., `80, 163, 181`)
-
-Files with a matching `.tpl` template are auto-generated at theme-switch time.
-Override files in the repo replace the auto-generated version — they are installed
-by the `setup` script and take precedence because they exist before the template runs.
+A file shipped in the theme replaces the generated one entirely, so an override must track its template
+(e.g. kitty.conf needs `dynamic_background_opacity yes` for Glassy windows).
 
 ---
 
 ## Override Rationale
 
-Why each override file is kept instead of relying on its template:
-
 | File | Why override is needed |
 |------|----------------------|
-| `kitty.conf` | Template lacks `url_color`, custom tab styling, `inactive_border_color`. Uses `#2d6870` for active tab BG (not accent). |
+| `kitty.conf` | Template lacks `url_color`, tab foregrounds, `inactive_border_color`; uses accent for active tab BG and `bright_foreground` cursor. |
 | `btop.theme` | Hand-tuned values: custom `selected_bg`/`selected_fg`, uniform box outlines, simplified gradients. |
-| `hyprland.conf` | Uses `rgba()` with alpha + dual-color gradient. Template uses `rgb()` with no alpha/gradient. |
-| `hyprlock.conf` | Maps `outer_color` to accent (not foreground). |
+| `neovim.lua` | Template uses aether.nvim; SeaShells uses `odysseyalive/kitty-themes.nvim`. |
 
 ---
 
 ## Non-templatable Files
 
-Files that can never be template-generated:
-
 | File | Why non-templatable |
 |------|-------------------|
-| `neovim.lua` | Loads colorscheme via `kitty-themes.nvim` plugin; no template exists or could exist |
-| `vscode.json` | VS Code uses its own extension-based theme system; no Omarchy template |
-| `icons.theme` | Points to an icon theme by name; no color values to template |
+| `vscode.json` | Names the SeaShells VS Code extension |
 | `preview.png` | Binary screenshot image; not a config file |
-| `light.mode` | Marker file (seashells-light only); presence signals light mode to Omarchy |
+| `light.mode` | Legacy marker (seashells-light only) |
 
 ---
 *Canonical palette source for SeaShells theme. All color values in config files should match these tables.*

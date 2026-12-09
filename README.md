@@ -12,9 +12,9 @@ The reports of boring terminal themes have been greatly exaggerated. SeaShells b
 - Bright cyan accents (`#50a3b5`) - tropical waters, without the sunburn
 
 **Light Theme Colors:**
-- Soft cream backgrounds (`#fef9f2`) - gentle as morning fog
-- Dark text (`#2d3339`) - legible, which is more than can be said for most documentation
-- Ocean cyan accents (`#50a3b5`) - the one constant in an ever-changing world
+- Warm sand backgrounds (`#e0d6c8`) - gentle as morning fog
+- Deep navy text (`#0f2838`) - legible, which is more than can be said for most documentation
+- Deep teal accents (`#2d6870`), with ocean cyan (`#50a3b5`) riding the window borders - the one constant in an ever-changing world
 
 ## Preview
 
@@ -28,11 +28,15 @@ The reports of boring terminal themes have been greatly exaggerated. SeaShells b
 
 ## Supported Applications
 
-- **Terminal Emulators:** Alacritty, Kitty, Ghostty
-- **Editors:** VS Code, Neovim/LazyVim
-- **Wayland/Hyprland:** Hyprland compositor, Hyprlock, Waybar, SwayOSD
-- **System Tools:** btop, Mako notifications, Walker launcher
+Built for Omarchy 4. Omarchy paints everything below from the theme's `colors.toml`, with hand-tuned overrides for Kitty, btop and Neovim:
+
+- **Terminal Emulators:** Alacritty, Kitty, Ghostty, Foot
+- **Editors:** VS Code, Neovim/LazyVim, Helix, Obsidian
+- **Desktop:** Hyprland window borders, the Omarchy shell (bar, launcher, notifications, lock screen, OSD), Qt apps, keyboard backlight
+- **System Tools:** btop, gum, Claude Code
 - **Browsers:** Chromium/Chrome
+
+**Wallpapers:** three Victorian seaside steampunk scenes per variant, airships and clockwork lighthouses by night, bathing machines and cliff railways by day. A certain grinning cat is hiding in every one of them.
 
 ## Installation
 

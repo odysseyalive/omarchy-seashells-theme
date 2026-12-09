@@ -33,13 +33,27 @@ echo -e "${GREEN}Installing from ref: ${REF}${NC}"
 THEME_FILES=(
     "btop.theme"
     "colors.toml"
-    "hyprland.conf"
-    "hyprlock.conf"
-    "icons.theme"
     "kitty.conf"
     "neovim.lua"
     "preview.png"
     "vscode.json"
+)
+
+# Files earlier SeaShells releases installed that Omarchy 4 no longer reads,
+# or that now block a generated file: a theme file replaces the one Omarchy
+# would generate from colors.toml, so a stale alacritty.toml or ghostty.conf
+# would keep old colors. Removed from the theme dir on every install.
+OBSOLETE_FILES=(
+    "alacritty.toml"
+    "chromium.theme"
+    "ghostty.conf"
+    "hyprland.conf"
+    "hyprlock.conf"
+    "icons.theme"
+    "mako.ini"
+    "swayosd.css"
+    "walker.css"
+    "waybar.css"
 )
 
 echo -e "${GREEN}╔════════════════════════════════════════╗${NC}"
@@ -129,6 +143,11 @@ for theme in "${THEMES[@]}"; do
     # Create backgrounds subdirectory
     mkdir -p "${theme_dir}/backgrounds"
 
+    # Remove files from earlier releases that would shadow generated configs
+    for file in "${OBSOLETE_FILES[@]}"; do
+        rm -f "${theme_dir}/${file}"
+    done
+
     # Download each theme file
     success_count=0
     fail_count=0
@@ -167,5 +186,5 @@ echo -e "Available themes:"
 echo -e "  • ${YELLOW}seashells${NC} (dark theme)"
 echo -e "  • ${YELLOW}seashells-light${NC} (light theme)"
 echo ""
-echo -e "To use these themes, copy or symlink the relevant files to your application config directories."
+echo -e "Apply one with: ${YELLOW}omarchy theme set Seashells${NC} (or \"Seashells Light\")"
 echo ""

@@ -1,10 +1,47 @@
-accent = "#50a3b5"
+# SeaShells Light. Omarchy 4.0 semantic palette; every app's colors are
+# generated from these keys. Canonical values: .claude/skills/seashells-theme/reference.md
+mode = "light"
+
+# Accent is the darker SeaShells teal on light: #50a3b5 is 2.0:1 on sand.
+# #50a3b5 stays the cyan and leads the window-border gradient.
+accent = "#2d6870"
 cursor = "#d05023"
-foreground = "#0f2838"
-background = "#e0d6c8"
+selection = "#c8dde8"
 selection_foreground = "#0f2838"
 selection_background = "#c8dde8"
+muted = "#4a5a65"
 
+background = "#e0d6c8"
+dark_background = "#d4c8b7"
+darker_background = "#c8bba8"
+lighter_background = "#ebe3d8"
+
+foreground = "#0f2838"
+dark_foreground = "#4a5a65"
+light_foreground = "#2d4a5c"
+bright_foreground = "#08131a"
+
+# Window borders, also used by the shell's lock, popups and notifications.
+hyprland_active_border = "rgba(50a3b5ee) rgba(0e8fb5ee) 45deg"
+hyprland_inactive_border = "rgba(b8a796aa)"
+
+red = "#d05023"
+yellow = "#a8650f"  # darkened from #d88821 (2.0:1) for 3:1 on sand; color3 keeps #d88821
+orange = "#c0561c"
+green = "#027b9b"
+cyan = "#50a3b5"
+blue = "#2d6870"
+magenta = "#0f7b8a"
+brown = "#7a5230"
+
+bright_red = "#d38677"
+bright_yellow = "#c57a1a"
+bright_green = "#618c98"
+bright_cyan = "#3a6a75"
+bright_blue = "#0e8fb5"
+bright_magenta = "#2d6870"
+
+# Legacy ANSI keys, kept for Omarchy 3.x installs.
 color0 = "#b8a796"
 color1 = "#d05023"
 color2 = "#027b9b"

@@ -11,10 +11,10 @@ SeaShells is a theme collection for Omarchy (an opinionated Linux distribution),
 ```
 omarchy/themes/
 ├── seashells/           # Dark theme
-│   ├── backgrounds/     # Background images (e.g., 1-chimney-rock.jpg)
+│   ├── backgrounds/     # Background images (e.g., 1-moonlit-bathing-machine.jpg)
 │   └── [config files]   # Individual application theme files
 └── seashells-light/     # Light theme
-    ├── backgrounds/     # Background images (e.g., 1-rainbow-river.jpg)
+    ├── backgrounds/     # Background images (e.g., 1-sunlit-bathing-machine.jpg)
     └── [config files]   # Individual application theme files
 ```
 
@@ -36,7 +36,8 @@ Downloads from: `https://raw.githubusercontent.com/odysseyalive/omarchy-seashell
 ## Important Rules
 
 - Both theme variants maintain the same file structure and naming conventions
-- The cyan accent color (`#50a3b5`) is consistent across both light and dark themes
+- The cyan identity color (`#50a3b5`) is shared by both themes (cyan, border gradient; dark accent). Light `accent` is `#2d6870` since Omarchy 4 for contrast
+- Target is Omarchy 4.x: `colors.toml` carries the semantic keys; verify with `omarchy agent look theme omarchy/themes/<variant>`
 - Themes must only contain color overrides, not full app configs (Omarchy compatibility)
 - Neovim integration depends on the `odysseyalive/kitty-themes.nvim` plugin
 
